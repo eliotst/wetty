@@ -10,6 +10,7 @@ import { verifyPrompt } from './wetty/disconnect/verify';
 import { FileDownloader } from './wetty/download';
 import { FlowControlClient } from './wetty/flowcontrol';
 import { mobileKeyboard } from './wetty/mobile';
+import { initPhoneMode } from './wetty/phonemode';
 import { socket } from './wetty/socket';
 import { terminal, Term } from './wetty/term';
 
@@ -35,6 +36,7 @@ socket.on('connect', () => {
   term.resizeTerm();
   term.focus();
   mobileKeyboard();
+  initPhoneMode();
   const fileDownloader = new FileDownloader();
   const fcClient = new FlowControlClient();
 

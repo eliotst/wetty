@@ -3,10 +3,8 @@
  * @module WeTTy
  */
 import express from 'express';
-import gc from 'gc-stats';
 import { Gauge, collectDefaultMetrics } from 'prom-client';
 import { getCommand } from './server/command.js';
-import { gcMetrics } from './server/metrics.js';
 import { server } from './server/socketServer.js';
 import { spawn } from './server/spawn.js';
 import {
@@ -60,7 +58,13 @@ export async function decorateServerWithSsh(
   }
 
   collectDefaultMetrics();
-  gc().on('stats', gcMetrics);
+  try {
+    const gc = (await import('gc-stats')).default;
+    const { gcMetrics } = await import('./server/metrics.js');
+    gc().on('stats', gcMetrics);
+  } catch {
+    logger.warn('gc-stats not available, GC metrics disabled');
+  }
 
   const io = await server(app, serverConf, ssl);
   /**

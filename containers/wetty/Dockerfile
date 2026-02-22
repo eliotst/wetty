@@ -1,5 +1,5 @@
 # ---------- Base image ----------
-FROM node:20-alpine as base
+FROM node:20-alpine AS base
 RUN apk add -U build-base python3 py3-setuptools make g++ git
 WORKDIR /usr/src/app
 
@@ -34,4 +34,4 @@ RUN apk add -U coreutils openssh-client sshpass && \
     mkdir -p ~/.ssh
 
 EXPOSE 3000
-CMD ["pnpm", "start"]
+ENTRYPOINT ["node", "."]
